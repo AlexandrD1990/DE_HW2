@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: stg
+    tables:
+      - name: exchange_rates_raw
+        columns:
+          - name: rate_date
+            tests: [not_null]
+          - name: base_currency
+            tests: [not_null]
+          - name: quote_currency
+            tests: [not_null]
+          - name: rate
+            tests: [not_null]
+          - name: batch_id
+            tests: [not_null]

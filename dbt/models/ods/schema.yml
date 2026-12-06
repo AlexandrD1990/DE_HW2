@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: ods_exchange_rates
+    columns:
+      - name: rate_date
+        tests: [not_null]
+      - name: base_currency
+        tests: [not_null]
+      - name: quote_currency
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['EUR', 'GBP', 'JPY', 'CNY', 'CHF', 'CAD', 'AUD']
+      - name: rate
+        tests: [not_null]

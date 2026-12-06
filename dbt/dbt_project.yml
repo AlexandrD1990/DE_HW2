@@ -1,0 +1,17 @@
+name: 'frankfurter'
+version: '1.0.0'
+config-version: 2
+
+profile: 'frankfurter'
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  frankfurter:
+    staging:
+      +materialized: view
+    ods:
+      +materialized: incremental
+      +unique_key: ['rate_date', 'base_currency', 'quote_currency']
